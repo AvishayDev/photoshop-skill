@@ -184,3 +184,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Code: Apache-2.0. Knowledge-base text: written for this project; cited sources keep their own
 licenses. The repository contains no images; painted outputs stay in your local `projects/` folder.
+
+## Licensing and terms
+
+Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party dependencies and disclaimers
+(GIMP, Adobe Photoshop, image licensing) are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Paid offerings are subject to [TERMS_OF_SALE.md](TERMS_OF_SALE.md). Not affiliated with Adobe Inc.
