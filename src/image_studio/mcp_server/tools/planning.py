@@ -11,7 +11,7 @@ from ...workflows.planning import make_plan
 def register(tool, session) -> None:
     @tool(read_only=True, title="Capabilities")
     def get_capabilities(include_gimp_filters: bool = False) -> dict[str, Any]:
-        """Report which backends are installed (built-in raster engine, GIMP 3, Photoshop), which operations
+        """Report which backends are installed (built-in raster engine, GIMP 3, PSD support), which operations
         are available and their known limitations. Call this before planning so the plan never relies on an
         unavailable operation. include_gimp_filters lists GEGL operations (starts GIMP, ~5-15 s)."""
         from ...patterns import PatternLibrary

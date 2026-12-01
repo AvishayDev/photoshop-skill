@@ -1,8 +1,8 @@
 """Blend modes and W3C "source-over" compositing on float RGBA arrays.
 
 Formulas follow the W3C Compositing and Blending Level 1 specification
-(https://www.w3.org/TR/compositing-1/), which is also what GIMP's and
-Photoshop's legacy modes approximate for 8-bit sRGB.
+(https://www.w3.org/TR/compositing-1/), which is also what GIMP's legacy
+modes and most raster editors approximate for 8-bit sRGB.
 """
 
 from __future__ import annotations

@@ -3,7 +3,7 @@
 Agent Image Studio does **not** use generative AI to create images. The agent (Claude, Codex, ...)
 plans the image, researches what things look like, measures patterns on reference photos, and then
 paints the image itself through a pipeline of deterministic drawing operations - the same things an
-artist does in Photoshop: gradients, soft brushes, shape paths, pattern fills, noise textures, clone
+artist does in a layer-based image editor: gradients, soft brushes, shape paths, pattern fills, noise textures, clone
 stamp quilting, light/shadow passes and colour grading.
 
 ```

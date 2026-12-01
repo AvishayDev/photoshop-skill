@@ -1,6 +1,6 @@
 """Brush engine: soft-dab strokes, directional hair/fur strokes and grass blades.
 
-``stroke`` stamps round dabs along a path exactly like a Photoshop brush (size, hardness, spacing,
+``stroke`` stamps round dabs along a path exactly like a raster-editor brush (size, hardness, spacing,
 opacity, taper). ``fur`` and ``grass`` paint thousands of short anti-aliased strokes whose colour is
 picked from the underlying painting, so they add texture without destroying patterns painted earlier.
 """

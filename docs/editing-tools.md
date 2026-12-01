@@ -8,7 +8,7 @@ All tools return JSON with `ok`. Errors return `{ok: false, error: {code, messag
 
 ### `get_capabilities`
 
-Report which backends are installed (built-in raster engine, GIMP 3, Photoshop), which operations
+Report which backends are installed (built-in raster engine, GIMP 3, PSD support), which operations
 are available and their known limitations. Call this before planning so the plan never relies on an
 unavailable operation. include_gimp_filters lists GEGL operations (starts GIMP, ~5-15 s).
 
@@ -69,7 +69,7 @@ or 'transparent'/null for none. Returns document_id and the project folder.
 ### `open_document` (mutating)
 
 Open an image (PNG/JPEG/WebP/TIFF/BMP/GIF) as a new project with a LOCKED 'Original' layer,
-a layered file (.ora always; .xcf/.psd via GIMP 3), or an existing project folder to continue editing.
+a layered file (.ora always; .psd with the psd-tools extra or GIMP 3; .xcf via GIMP 3), or an existing project folder to continue editing.
 
 | parameter | type | default |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Recent operations with parameters, affected layers, backend and warnings.
 ### `save_document`
 
 Save the project. format: project (always saved anyway) | ora (OpenRaster, always available) |
-xcf (native GIMP file, needs GIMP 3) | psd (needs local Photoshop). path is relative to the project
+xcf (native GIMP file, needs GIMP 3) | psd (layered PSD, needs the psd-tools extra). path is relative to the project
 folder unless absolute inside an allowed output directory.
 
 | parameter | type | default |

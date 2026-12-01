@@ -108,14 +108,18 @@ class DocumentOps(EditorBase):
     def _open_layered(self, p: Path, name: str | None) -> dict[str, Any]:
         suffix = p.suffix.lower()
         bs = backends()
-        if suffix == ".ora":
+        from ..formats import psd as psd_format
+
+        if suffix == ".ora" or (suffix == ".psd" and psd_format.available()):
             backend = bs["pillow"]
         else:
             backend = bs["gimp"]
             if not backend.status().available:
                 raise UnsupportedOperationError(
                     f"Opening {suffix} files requires the GIMP 3 backend, which is unavailable.",
-                    hint=backend.status().how_to_enable)
+                    hint=(backend.status().how_to_enable or "") + (
+                        ' For .psd you can instead pip install "agent-image-studio[psd]".'
+                        if suffix == ".psd" else ""))
         work = self.workspace / ".import_tmp" / new_id("imp")
         try:
             imported = backend.import_native(p, work)
@@ -334,9 +338,16 @@ class DocumentOps(EditorBase):
         if format == "project":
             return self.result(proj, **out, message="Project saved (it is also saved after every operation).")
         fmt = format.lower()
-        backend = {"ora": "pillow", "xcf": "gimp", "psd": "photoshop"}.get(fmt)
+        backend = {"ora": "pillow", "xcf": "gimp", "psd": "pillow"}.get(fmt)
         if backend is None:
             raise ValidationError("format must be project, ora, xcf or psd")
+        if fmt == "psd":
+            from ..formats import psd as psd_format
+
+            if not psd_format.available():
+                raise UnsupportedOperationError("Saving .psd requires the optional 'psd-tools' package",
+                                                hint='pip install "agent-image-studio[psd]". The project itself '
+                                                "is saved; OpenRaster (.ora) export is always available.")
         b = backends()[backend]
         st = b.status()
         if not st.available:

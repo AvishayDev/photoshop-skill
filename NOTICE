@@ -1,11 +1,15 @@
 Agent Image Studio
-Copyright 2025-2026 AvishayDev
+Copyright AvishayDev
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Third-party software used by this product is listed in THIRD_PARTY_LICENSES.md.
-Each dependency is installed separately from its own distribution channel (e.g. PyPI)
+Each dependency is installed separately from its own distribution channel (PyPI)
 and remains under its own license; none is bundled or redistributed in this source tree.
 
-GIMP, Adobe Photoshop, rembg model weights and any images retrieved during research are
-NOT part of this product. See THIRD_PARTY_LICENSES.md (Disclaimers) and TERMS_OF_SALE.md.
+GIMP, rembg model weights and any images retrieved during research are NOT part of this
+product. See THIRD_PARTY_LICENSES.md (Disclaimers) and TERMS_OF_SALE.md.
+
+All product names, trademarks and file-format names mentioned in this project are the
+property of their respective owners. This project is independent and is not affiliated
+with, endorsed by or sponsored by any image-editing software vendor.

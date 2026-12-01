@@ -1,7 +1,7 @@
 """Environment builders: sky, sun, clouds, mountains, ground, ocean, forest, light rays and haze.
 
 Each builder returns a full-canvas float RGBA layer so a pipeline can stack them as separate, named,
-editable layers (back to front), exactly like a matte painter works in Photoshop.
+editable layers (back to front), exactly like a matte painter works in a layer-based editor.
 """
 
 from __future__ import annotations

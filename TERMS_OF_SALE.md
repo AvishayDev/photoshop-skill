@@ -12,9 +12,10 @@ content not under that license is licensed as stated in its own notice.
 
 ## 2. Third-party software
 The Product relies on third-party software listed in `THIRD_PARTY_LICENSES.md`, each under its own
-license. GIMP and Adobe Photoshop are optional, separate products that are **not** sold, included or
-licensed by the Seller; you must obtain and license them yourself. The Seller is not affiliated with
-Adobe Inc. or the GIMP project.
+license. GIMP is an optional, separate product that is **not** sold, included or licensed by the
+Seller; you must obtain it yourself. The Product is independent: it is not affiliated with, endorsed
+by or sponsored by any image-editing software vendor, and it does not include or automate any
+proprietary image editor. File-format support (e.g. `.psd`) is provided for interoperability only.
 
 ## 3. Researched content and image licensing — Customer responsibility
 The Product can search the internet, download reference images, measure them and store patterns or

@@ -40,7 +40,7 @@ class Settings:
     allowed_read_dirs: list[Path] = field(default_factory=list)
     allowed_write_dirs: list[Path] = field(default_factory=list)
     require_plan: bool = True
-    backend: str = "auto"  # auto | pillow | gimp | photoshop
+    backend: str = "auto"  # auto | pillow | gimp
     gimp_executable: str | None = None
     gimp_timeout: float = 180.0
     max_image_pixels: int = 120_000_000

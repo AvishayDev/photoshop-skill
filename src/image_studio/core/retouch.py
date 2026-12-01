@@ -26,7 +26,7 @@ def _check_points(strokes, w, h, label):
 def clone_stamp(target: np.ndarray, source: np.ndarray, source_point: tuple[float, float],
                 strokes: list[list[list[float]]], *, size: float = 30, hardness: float = 0.6,
                 opacity: float = 1.0, aligned: bool = True, spacing: float = 0.12) -> tuple[np.ndarray, dict]:
-    """Photoshop/GIMP-style clone stamp.
+    """Classic clone stamp (as in GIMP and other raster editors).
 
     ``source_point`` is sampled for the first dab of the first stroke; the offset
     (source - first target point) is kept for all later dabs when ``aligned`` is

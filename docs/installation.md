@@ -4,7 +4,7 @@
 
 - Python 3.10+ (tested with 3.13)
 - Optional: **GIMP 3.x** for native filters, clone/heal tools and `.xcf` files
-- Optional: a licensed **Photoshop** for `.psd` export
+- Optional: `psd-tools` (installed with the `psd` extra) for layered `.psd` read/write
 
 Everything else (Pillow, NumPy, OpenCV, the MCP SDK) installs from PyPI. No paid API or account is
 needed.
@@ -13,7 +13,7 @@ needed.
 
 ```bash
 git clone https://github.com/avishaydev/photoshop-skill.git
-cd photoshop-skill
+cd photoshop-skill   # the folder name of your clone
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
@@ -23,7 +23,7 @@ image-studio doctor
 Or run the helper: `scripts/setup.sh` (macOS/Linux) / `scripts/setup.ps1` (Windows).
 
 Optional extras: `pip install -e ".[rembg]"` (ML background removal; downloads a model on first use),
-`".[psd]"` (psd-tools), `".[photoshop-windows]"` (pywin32 for Photoshop COM).
+`".[psd]"` (psd-tools: layered PSD read/write in pure Python).
 
 ## GIMP 3
 
@@ -67,7 +67,5 @@ Verify: `image-studio doctor --gimp-filters`.
 
 ## Platform notes
 
-- **Windows**: use PowerShell; paths in env vars can use `;` separators. Photoshop automation needs
-  `pywin32`.
-- **macOS**: the first Photoshop automation prompts for Automation permission.
+- **Windows**: use PowerShell; paths in env vars can use `;` separators.
 - **Linux/headless**: everything works headless; GIMP runs with `-i` (no display needed).

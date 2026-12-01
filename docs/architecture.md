@@ -16,7 +16,7 @@
       core/  document & layer model · project store · compositor · raster engine
         │
         ▼
-   backends/  pillow (built-in, always) · gimp (GIMP 3 batch bridge) · photoshop (optional)
+   backends/  pillow (built-in, always) · gimp (GIMP 3 batch bridge) (PSD via psd-tools in formats/psd.py)
 
    paint/      procedural painting engine (brushes, shapes, shading, patterns, scenes, figures,
                finishing, texture synthesis) - creates pixels from scratch, no generative model
@@ -38,7 +38,7 @@ selection and metadata. Layers (`core.layer.Layer`) carry stable ids, kind (rast
 group, adjustment), position/size, visibility, opacity, blend mode, mask, clipping, parent group,
 parametric properties (text/shape/fill/adjustment), non-destructive effects, a "smart" transform,
 source asset and backend metadata. Keeping this model independent of GIMP means every feature works
-without GIMP, and GIMP/Photoshop become *exporters, importers and operation providers*.
+without GIMP, and GIMP and file formats become *exporters, importers and operation providers*.
 
 **Pixels live in content-addressed blobs.** Layer pixels and masks are immutable PNG files named by
 the hash of their array (`core.blobstore`). The manifest only references hashes, so:
@@ -67,9 +67,8 @@ shadows, reflections and light are separate named layers; crops keep off-canvas 
 
 | Backend | Status | Provides |
 | --- | --- | --- |
-| `pillow` (Pillow + NumPy + OpenCV) | always available | all core operations, 17 filters, clone/heal (Poisson), inpainting, GrabCut, OpenRaster read/write |
+| `pillow` (Pillow + NumPy + OpenCV) | always available | all core operations, 17 filters, clone/heal (Poisson), inpainting, GrabCut, OpenRaster read/write, layered PSD read/write (psd-tools extra) |
 | `gimp` | GIMP 3.x; verified with 3.2.2 | 130+ GEGL filters, native clone (`gimp-clone`) and heal (`gimp-heal`), XCF write (layers, groups, masks, modes, opacity), XCF/PSD import |
-| `photoshop` | optional; Windows COM / macOS AppleScript; **not verified in CI** | layered PSD export via ExtendScript |
 
 ### GIMP integration choice
 

@@ -48,11 +48,28 @@ def test_ora_roundtrip(editor, doc):
     assert np.abs(before - after).max() < 2 / 255
 
 
-def test_unavailable_native_format_reports_clearly(editor, doc):
+def test_unavailable_native_format_reports_clearly(editor, doc, monkeypatch):
     from image_studio.errors import UnsupportedOperationError
+    from image_studio.formats import psd as psd_format
+    monkeypatch.setattr(psd_format, "available", lambda: False)
     with pytest.raises(UnsupportedOperationError) as exc:
         editor.save_document(doc, "psd")
-    assert "photoshop" in exc.value.message.lower()
+    assert "psd-tools" in exc.value.message.lower()
+
+
+def test_psd_round_trip(editor, doc):
+    pytest.importorskip("psd_tools")
+    import numpy as np
+    lid = editor.create_layer(doc, "top", fill_color="#3366cc")["layer_id"]
+    editor.set_layer_properties(doc, lid, opacity=0.5, blend_mode="multiply")
+    r = editor.save_document(doc, "psd")
+    assert r["native_file"].endswith(".psd") and r["backend"] == "pillow"
+    before = editor.render_doc(editor.project(doc))
+    d2 = editor.open_document(r["native_file"], name="psd-reopened")["document_id"]
+    layers = editor.list_layers(d2)["layers"]
+    assert any(x["name"] == "top" and x["blend_mode"] == "multiply" for x in layers)
+    after = editor.render_doc(editor.project(d2))
+    assert np.abs(before - after).max() < 3 / 255
 
 
 def test_checkpoint_undo_restore(editor, doc):

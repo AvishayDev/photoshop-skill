@@ -17,6 +17,6 @@ start GIMP).
 | MCP server not visible in Claude Code | `claude mcp list`; approve the project `.mcp.json`; ensure `image-studio` is on PATH (or use the absolute path from `image-studio mcp-config`). |
 | Codex tool calls time out | Increase `tool_timeout_sec` in `config.toml` (GIMP and research calls can take > 60 s). |
 | Layer is "locked" | Opened originals are protected. `duplicate_layer` and edit the copy. |
-| Colour looks different in GIMP/Photoshop | Blend modes follow W3C formulas; GIMP's default (perceptual/linear) modes differ slightly. The project file is the reference. |
+| Colour looks different in another editor | Blend modes follow W3C formulas; GIMP's default (perceptual/linear) modes differ slightly. The project file is the reference. |
 | Project corrupted / blob missing | `restore_checkpoint` or `restore_revision`; revisions are in `revisions/`. |
 | Disk usage grows | Each revision keeps its blobs. `Project.garbage_collect()` removes blobs no revision references; `IMAGE_STUDIO_MAX_REVISIONS` (default 100). |

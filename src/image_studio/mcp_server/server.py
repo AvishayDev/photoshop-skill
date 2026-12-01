@@ -24,7 +24,7 @@ log = logging.getLogger("image_studio.mcp")
 
 INSTRUCTIONS = """\
 Agent Image Studio: create images from scratch by painting (no generative AI) and edit images with
-Photoshop-like layer tools.
+professional layer tools (layers, masks, selections, adjustment layers, blend modes, retouching).
 
 Mandatory workflow for EVERY image creation or editing request:
 1. Call get_capabilities once per session to learn what this installation can do.

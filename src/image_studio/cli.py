@@ -242,7 +242,7 @@ def cmd_serve(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="image-studio", description="Open-source Photoshop-style toolkit for AI agents")
+    p = argparse.ArgumentParser(prog="image-studio", description="Open-source layer-based image editing and painting toolkit for AI agents")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
 

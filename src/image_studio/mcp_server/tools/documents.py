@@ -18,7 +18,7 @@ def register(tool, session) -> None:
     @tool(mutating=True, title="Open document")
     def open_document(path: str, name: str | None = None) -> dict[str, Any]:
         """Open an image (PNG/JPEG/WebP/TIFF/BMP/GIF) as a new project with a LOCKED 'Original' layer,
-        a layered file (.ora always; .xcf/.psd via GIMP 3), or an existing project folder to continue editing."""
+        a layered file (.ora always; .psd with the psd-tools extra or GIMP 3; .xcf via GIMP 3), or an existing project folder to continue editing."""
         return ed.open_document(path, name)
 
     @tool(read_only=True, title="List projects")
@@ -44,7 +44,7 @@ def register(tool, session) -> None:
     @tool(title="Save document")
     def save_document(document_id: DocId, format: str = "project", path: str | None = None) -> dict[str, Any]:
         """Save the project. format: project (always saved anyway) | ora (OpenRaster, always available) |
-        xcf (native GIMP file, needs GIMP 3) | psd (needs local Photoshop). path is relative to the project
+        xcf (native GIMP file, needs GIMP 3) | psd (layered PSD, needs the psd-tools extra). path is relative to the project
         folder unless absolute inside an allowed output directory."""
         return ed.save_document(document_id, format, path)
 

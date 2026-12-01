@@ -1,4 +1,4 @@
-# Agent Image Studio — your AI agent paints images itself, with Photoshop-style tools
+# Agent Image Studio — your AI agent paints images itself, with professional layer-based editing tools
 
 Agent Image Studio lets AI coding agents such as **Claude Code** and **Codex** create images **from
 scratch without any generative AI model**, and edit existing images with real editing tools. You say
@@ -10,7 +10,7 @@ scratch without any generative AI model**, and edit existing images with real ed
    how light falls through a canopy,
 4. **learns patterns from reference photos** - silhouette ("borders"), stripe period and coverage,
    palette, light direction - and **saves them to the repo** so it never has to learn them again,
-5. **paints the image itself** as a Python pipeline of Photoshop-like actions: gradients, brushes,
+5. **paints the image itself** as a Python pipeline of classic image-editor actions: gradients, brushes,
    pattern fills, scatter-leaf foliage, fur strokes, perspective water, light rays, shadows,
    reflections, clone-stamp texture synthesis, adjustment layers,
 6. looks at the previews, fixes defects, and exports a PNG/JPEG plus the editable layered project.
@@ -127,14 +127,14 @@ Outputs land in `projects/<project-name>/`:
 | Painting from scratch | sky, sun, clouds, mountains, ground, ocean, forest/foliage, grass, figures, stripes/spots/eyespots/scales, fur, rays, haze, dapples, vignette, grain; pipelines (Python + JSON) |
 | Pattern learning | palette, stripes/spots (period, coverage, elongation), texture direction, light direction, silhouette contour; JSON pattern library; clone-stamp texture synthesis |
 
-\* PSD export needs a local Photoshop (optional, unverified in CI).
+\* PSD read/write needs the optional `psd-tools` extra (`pip install -e ".[psd]"`); no other software required.
 
 Full tool reference: [docs/editing-tools.md](docs/editing-tools.md) (generated from the server).
 
 ## Costs
 
 Nothing is paid. The painting engine, GIMP, the Python stack, Wikimedia Commons and Openverse are free.
-Photoshop (optional, for .psd export) needs your own licence; image providers have rate limits.
+Image providers have rate limits.
 
 ## Limitations (read this)
 
@@ -150,8 +150,8 @@ Photoshop (optional, for .psd export) needs your own licence; image providers ha
 - GIMP is used through headless batch jobs (~2-4 s start-up per native operation). GIMP 2.10 is not
   supported. Native-format exports bake adjustment layers and effects into raster layers; ORA bakes
   masks into alpha (XCF keeps them).
-- The Photoshop adapter is implemented against its documented local API but was not exercised against a
-  real installation in CI.
+- PSD export bakes layer masks into alpha; PSD import renders text/shape layers to raster and skips
+  adjustment layers.
 - Visual inspection metrics are heuristics; the agent must still look at the previews.
 - License assessment is conservative and not legal advice.
 
@@ -188,5 +188,5 @@ licenses. The repository contains no images; painted outputs stay in your local 
 ## Licensing and terms
 
 Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party dependencies and disclaimers
-(GIMP, Adobe Photoshop, image licensing) are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
-Paid offerings are subject to [TERMS_OF_SALE.md](TERMS_OF_SALE.md). Not affiliated with Adobe Inc.
+(GIMP, trademarks, image licensing) are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Paid offerings are subject to [TERMS_OF_SALE.md](TERMS_OF_SALE.md). Not affiliated with any image-editor vendor.

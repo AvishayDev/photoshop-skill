@@ -1,7 +1,7 @@
-"""Procedural painting engine: the agent's own "brush and Photoshop" for creating images from scratch.
+"""Procedural painting engine: the agent's own brush and layer editor for creating images from scratch.
 
 No generative model is involved. Every pixel comes from deterministic, seeded drawing operations that an
-artist would do by hand in Photoshop or GIMP - gradients, soft brushes, shape paths, pattern fills, noise
+artist would do by hand in a layer-based image editor - gradients, soft brushes, shape paths, pattern fills, noise
 textures, clone-stamp texture synthesis, light/shadow passes and colour grading - driven by parameters the
 agent derives from studying references (see :mod:`image_studio.patterns`).
 

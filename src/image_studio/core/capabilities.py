@@ -15,10 +15,9 @@ from ..backends.base import Backend
 @functools.lru_cache(maxsize=1)
 def backends() -> dict[str, Backend]:
     from ..backends.gimp import GimpBackend
-    from ..backends.photoshop import PhotoshopBackend
     from ..backends.pillow import PillowBackend
 
-    return {"pillow": PillowBackend(), "gimp": GimpBackend(), "photoshop": PhotoshopBackend()}
+    return {"pillow": PillowBackend(), "gimp": GimpBackend()}
 
 
 # operation -> (engine description, backends offering a native/alternative implementation)
@@ -26,7 +25,7 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "documents_layers_groups_history": {"engine": "core", "native": []},
     "masks_selections_clipping": {"engine": "core", "native": []},
     "blend_modes_compositing": {"engine": "core", "native": [],
-                                "note": "W3C compositing formulas; GIMP/Photoshop render some modes slightly differently"},
+                                "note": "W3C compositing formulas; other editors render some modes slightly differently"},
     "transforms_perspective": {"engine": "core (OpenCV)", "native": []},
     "adjustments_and_adjustment_layers": {"engine": "core", "native": []},
     "filters": {"engine": "pillow", "native": ["gimp"],
@@ -41,8 +40,8 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "shadows_reflections_lighting": {"engine": "core", "native": []},
     "native_project_ora": {"engine": "pillow", "native": []},
     "native_project_xcf": {"engine": "gimp", "native": ["gimp"]},
-    "native_project_psd_export": {"engine": "photoshop", "native": ["photoshop"]},
-    "open_psd": {"engine": "gimp", "native": ["gimp"]},
+    "native_project_psd": {"engine": "pillow (psd-tools)", "native": [],
+                           "note": "Layered PSD read/write in pure Python; needs the optional psd-tools package"},
     "export_png_jpeg_webp_tiff": {"engine": "core", "native": []},
     "procedural_painting": {"engine": "core (image_studio.paint)", "native": [],
                             "note": "Creates images from scratch: sky, clouds, ocean, forest, grass, figures "
@@ -67,6 +66,10 @@ def capability_report(check_gimp_filters: bool = False) -> dict[str, Any]:
         if primary in bs:
             available = statuses[primary]["available"]
         native = [n for n in info["native"] if statuses.get(n, {}).get("available")]
+        if op == "native_project_psd":
+            from ..formats import psd as psd_format
+
+            available = psd_format.available()
         ops[op] = {**info, "available": available or bool(native), "native_available": native}
     out: dict[str, Any] = {"backends": statuses, "operations": ops}
     try:
@@ -82,6 +85,6 @@ def capability_report(check_gimp_filters: bool = False) -> dict[str, Any]:
         "painterly/illustrative realism, not photographs. Close-up photorealistic faces/anatomy are beyond "
         "the engine; say so and offer a wider framing or compositing a licensed photo instead.",
         "OpenRaster export bakes masks into alpha; XCF export (GIMP) keeps masks; adjustment layers and "
-        "effects are baked into separate raster layers in native exports.",
+        "effects are baked into separate raster layers in native exports. PSD export bakes masks into alpha.",
     ]
     return out
